@@ -2,6 +2,9 @@ import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { UserModules } from './user/users.module.js';
+import { UsersController } from './user/users.controller.js';
+import { UsersService } from './user/users.service.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -14,9 +17,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appKey: process.env.OBSERVE_APP_KEY ?? 'YOUR_APP_KEY',
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'app-nest',
-    }),
+    }), UserModules
   ],
   controllers: [AppController],
   providers: [AppService],
+  exports: [UsersService]
 })
 export class AppModule {}
